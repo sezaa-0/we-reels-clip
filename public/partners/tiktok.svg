@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 48" fill="none">
+  <path d="M34 10c2 4 2 9 0 14 4-2 8-2 12 0-2-5-2-10 0-14-4 2-8 2-12 0Z" fill="#25F4EE"/>
+  <path d="M32 12c2 4 2 9 0 14 4-2 8-2 12 0-2-5-2-10 0-14-4 2-8 2-12 0Z" fill="#FE2C55" transform="translate(2 2)"/>
+  <path d="M33 11c2 4 2 9 0 14 4-2 8-2 12 0-2-5-2-10 0-14-4 2-8 2-12 0Z" fill="#fff"/>
+  <text x="56" y="30" fill="#F8FAFC" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700">TikTok</text>
+</svg>

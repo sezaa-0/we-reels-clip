@@ -1,26 +1,329 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0d12;
+  --surface: #111318;
+  --surface-border: #1e293b;
+  --accent-primary: #6366f1;
+  --accent-success: #10b981;
+  --foreground: #f8fafc;
+  --muted-foreground: #94a3b8;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-primary: var(--accent-primary);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-success: var(--accent-success);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --spacing-88: 22rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem;
 }
 
 body {
+  min-height: 100vh;
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-primary) 40%, transparent);
+  color: var(--foreground);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+  background-clip: padding-box;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@utility border-hairline {
+  border: 1px solid var(--surface-border);
+}
+
+@utility glass-panel {
+  border: 1px solid color-mix(in srgb, var(--surface-border) 85%, transparent);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+@keyframes ribbon-slide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes stream-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes stream-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reeler-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid #0b0d12;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+  cursor: pointer;
+}
+
+.reeler-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #10b981;
+  border: 2px solid #0b0d12;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+  cursor: pointer;
+}
+
+@keyframes border-beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cta-border-beam {
+  position: absolute;
+  inset: -50%;
+  animation: border-beam-spin 2.6s linear infinite;
+  will-change: transform;
+}
+
+.cta-border-beam--reeler {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 56%,
+    #10b981 68%,
+    #06b6d4 78%,
+    #ffffff 88%,
+    #10b981 94%,
+    transparent 100%
+  );
+}
+
+.cta-border-beam--artist {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 56%,
+    #8b5cf6 68%,
+    #3b82f6 78%,
+    #ffffff 88%,
+    #8b5cf6 94%,
+    transparent 100%
+  );
+  animation-duration: 2.9s;
+  animation-direction: reverse;
+}
+
+@keyframes step-border-beam-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.step-border-beam {
+  position: absolute;
+  inset: -50%;
+  animation: step-border-beam-spin 4s linear infinite;
+  will-change: transform;
+  opacity: 0.9;
+}
+
+.step-border-beam--reeler {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 58%,
+    #10b981 70%,
+    #06b6d4 82%,
+    transparent 94%,
+    transparent 100%
+  );
+}
+
+.step-border-beam--artist {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    transparent 58%,
+    #8b5cf6 70%,
+    #3b82f6 82%,
+    transparent 94%,
+    transparent 100%
+  );
+  animation-direction: reverse;
+}
+
+@keyframes artist-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.artist-marquee {
+  animation: artist-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+@keyframes ecosystem-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ecosystem-marquee {
+  animation: ecosystem-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.ecosystem-marquee--reverse {
+  animation-direction: reverse;
+}
+
+@keyframes animate-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: animate-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-clip-marquee {
+  animation: animate-marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: animate-marquee 42s linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.animate-marquee-vertical-slow {
+  animation: marquee-vertical 52s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-vertical-reverse-slow {
+  animation: marquee-vertical 48s linear infinite reverse;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-border-beam,
+  .step-border-beam,
+  .artist-marquee,
+  .ecosystem-marquee,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-clip-marquee,
+  .animate-marquee-vertical-slow,
+  .animate-marquee-vertical-reverse-slow {
+    animation: none;
+  }
+
+  .cta-border-beam--reeler {
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #ffffff 100%);
+  }
+
+  .cta-border-beam--artist {
+    background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #ffffff 100%);
+  }
 }
